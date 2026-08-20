@@ -1,0 +1,113 @@
+<%- include('../partials/header') %>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" style="padding-bottom:3rem">
+    <div class="hero-badge">📣 Done-For-You Lead Generation</div>
+    <h1>Stop Chasing.<br><span class="accent">Start Closing.</span></h1>
+    <p class="hero-sub">We build and run complete lead generation systems for US businesses — paid ads, SEO funnels, landing pages, and AI-qualified leads delivered to your inbox.</p>
+  </section>
+
+  <!-- WHAT'S INCLUDED -->
+  <section class="services" id="services">
+    <p class="section-label">What's Included</p>
+    <h2>Everything you need to<br>fill your pipeline</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Targeted Ad Campaigns</h3>
+        <p>Google & Meta campaigns built for your exact audience — geo-targeted to your US service area.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>SEO Lead Funnels</h3>
+        <p>Rank for high-intent keywords so prospects find you before your competitors.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>AI Lead Qualification</h3>
+        <p>AI agents pre-screen and score leads so your team only talks to serious buyers.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Monthly Reporting</h3>
+        <p>Clear dashboards showing cost per lead, conversion rate, and ROI — no jargon.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD FORM -->
+  <section class="form-section" id="contact">
+    <div class="form-wrapper">
+
+      <% if (success) { %>
+        <div class="form-success">
+          <span>✅</span>
+          <h3>We've got your details!</h3>
+          <p>Expect a reply from our team within 24 business hours.</p>
+        </div>
+      <% } else { %>
+
+        <div class="form-intro">
+          <p class="section-label">Free Strategy Session</p>
+          <h2>Tell us about your business</h2>
+          <p>Fill this in and we'll come back with a free lead generation audit — what's working, what's leaking, and how to fix it.</p>
+        </div>
+
+        <% if (error) { %>
+          <div class="form-error">Something went wrong. Please email us directly at hello@donedoc.in</div>
+        <% } %>
+
+        <form class="lead-form" action="/services/lead-generation" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name *</label>
+              <input type="text" id="name" name="name" placeholder="John Smith" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Work Email *</label>
+              <input type="email" id="email" name="email" placeholder="john@company.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+            </div>
+            <div class="form-group">
+              <label for="company">Company Name</label>
+              <input type="text" id="company" name="company" placeholder="Acme Corp">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="website">Your Website</label>
+              <input type="url" id="website" name="website" placeholder="https://yoursite.com">
+            </div>
+            <div class="form-group">
+              <label for="budget">Monthly Budget</label>
+              <select id="budget" name="budget">
+                <option value="">Select range</option>
+                <option>Under $500/mo</option>
+                <option>$500 – $1,500/mo</option>
+                <option>$1,500 – $3,000/mo</option>
+                <option>$3,000 – $5,000/mo</option>
+                <option>$5,000+/mo</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="message">What's your biggest challenge right now? *</label>
+            <textarea id="message" name="message" rows="4" placeholder="e.g. We're not getting enough website visitors, our leads are low quality..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary btn-submit">Get My Free Audit →</button>
+        </form>
+
+      <% } %>
+    </div>
+  </section>
+
+</main>
+
+<%- include('../partials/footer') %>
