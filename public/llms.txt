@@ -1,0 +1,16 @@
+# DoneDoc, Inc
+
+> US company providing website design, redesign and maintenance, SEO and AI search, AI automation, custom software and lead generation to US businesses. Mailing address in Huntington Station, New York; development team in Tamil Nadu, India.
+
+## Services
+- [Website redesign](https://www.donedoc.in/website-redesign.html): A dated, slow or confusing site rebuilt around what your customers need, with your search traffic protected.
+- [Website maintenance](https://www.donedoc.in/website-maintenance.html): Updates, backups, security checks and small edits, so your site keeps working while you run the business.
+- [Web development](https://www.donedoc.in/web-development.html): Business websites, online stores and landing pages, built to load quickly and turn visitors into inquiries.
+- [SEO and AI search](https://www.donedoc.in/seo.html): Show up when customers search on Google, look at the map, or ask ChatGPT who to hire.
+- [AI automation](https://www.donedoc.in/ai-automation.html): AI agents that answer inquiries, sort support requests and move data between your tools.
+- [Software development](https://www.donedoc.in/software-development.html): Web apps, customer portals and internal tools for work that off-the-shelf software doesn't fit.
+- [Lead generation](https://www.donedoc.in/lead-generation.html): Ads, landing pages and follow-up run as one system, so you can see what each lead costs.
+
+## Company
+- [About](https://www.donedoc.in/about.html)
+- [Contact](https://www.donedoc.in/contact.html): hello@donedoc.in
