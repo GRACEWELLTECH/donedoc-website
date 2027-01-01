@@ -1,8 +1,8 @@
-/* ---------- SETTINGS: edit these two lines ---------- */
-// Free key from https://web3forms.com (enter hello@donedoc.in there, and it is emailed to you).
-// Until a key is set, the form prepares an email for the visitor to send instead.
+/* ---------- SETTINGS: edit this line ---------- */
+// Free key from https://web3forms.com. Requests go to the inbox you enter there.
+// Until a key is set, the form cannot send and tells the visitor to write by post.
 const FORM_KEY = "";
-const CONTACT_EMAIL = "hello@donedoc.in";
+const POSTAL = "DoneDoc, Inc, PO Box 106, 888 E Jericho Tpke, Huntington Station, NY 11746-7522";
 /* ---------------------------------------------------- */
 {
   // Mobile menu
@@ -79,15 +79,7 @@ const CONTACT_EMAIL = "hello@donedoc.in";
     };
     Object.keys(rules).forEach(k => form.elements[k].addEventListener("input", () => { if (form.elements[k].getAttribute("aria-invalid") === "true") check(k); }));
 
-    const emailFallback = (intro, data) => {
-      const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => k + ": " + v).join("\n");
-      status.replaceChildren();
-      const p = document.createElement("p"), pre = document.createElement("pre"), a = document.createElement("a");
-      p.textContent = intro; pre.textContent = body;
-      a.className = "btn"; a.textContent = "Open in email";
-      a.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Free audit request from " + data.Name) + "&body=" + encodeURIComponent(body);
-      status.append(p, pre, a);
-    };
+    const showFallback = intro => { status.textContent = intro + " You can also write to us at " + POSTAL + "."; };
 
     form.addEventListener("submit", async e => {
       e.preventDefault();
@@ -96,7 +88,7 @@ const CONTACT_EMAIL = "hello@donedoc.in";
       if (form.elements.botcheck.checked) return;
       const v = k => form.elements[k].value.trim();
       const data = { Name: v("name"), Email: v("email"), Phone: v("phone"), Website: v("website"), Service: v("service"), Budget: v("budget"), Message: v("message") };
-      if (!FORM_KEY) { emailFallback("Your request is ready. Send it to " + CONTACT_EMAIL + ":", data); return; }
+      if (!FORM_KEY) { showFallback("Online requests are not available right now, so this was not sent."); return; }
       button.disabled = true; button.textContent = "Sending";
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
@@ -108,7 +100,7 @@ const CONTACT_EMAIL = "hello@donedoc.in";
         form.reset();
         status.textContent = "Request sent. We'll reply to " + data.Email + " within 48 hours.";
       } catch {
-        emailFallback("The form could not be sent. Email the same details to " + CONTACT_EMAIL + ":", data);
+        showFallback("The form could not be sent. Your details are still here, so please try again.");
       }
       button.disabled = false; button.textContent = "Get a free audit";
     });

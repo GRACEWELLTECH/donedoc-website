@@ -13,4 +13,4 @@
 
 ## Company
 - [About](https://www.donedoc.in/about.html)
-- [Contact](https://www.donedoc.in/contact.html): hello@donedoc.in
+- [Contact](https://www.donedoc.in/contact.html): contact form and mailing address
