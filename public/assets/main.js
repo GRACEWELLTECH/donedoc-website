@@ -1,6 +1,7 @@
-/* ---------- SETTINGS: edit this line ---------- */
-// Every form request is delivered to this inbox by https://formsubmit.co.
-// After changing it, send one test request and click the activation link FormSubmit emails to the new inbox.
+/* ---------- SETTINGS: edit these two lines ---------- */
+// Free key from https://web3forms.com (enter sendchacko@gmail.com there, and it is emailed to you).
+// Until a key is set, the form prepares an email for the visitor to send instead.
+const FORM_KEY = "";
 const CONTACT_EMAIL = "sendchacko@gmail.com";
 /* ---------------------------------------------------- */
 {
@@ -95,14 +96,15 @@ const CONTACT_EMAIL = "sendchacko@gmail.com";
       if (form.elements.botcheck.checked) return;
       const v = k => form.elements[k].value.trim();
       const data = { Name: v("name"), Email: v("email"), Phone: v("phone"), Website: v("website"), Service: v("service"), Budget: v("budget"), Message: v("message") };
+      if (!FORM_KEY) { emailFallback("Almost done.", data); return; }
       button.disabled = true; button.textContent = "Sending";
       try {
-        const res = await fetch("https://formsubmit.co/ajax/" + CONTACT_EMAIL, {
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ _subject: "Free audit request: " + data.Name, _replyto: data.Email, _template: "table", ...data, Page: location.pathname })
+          body: JSON.stringify({ access_key: FORM_KEY, subject: "Free audit request: " + data.Name, from_name: "DoneDoc website", email: data.Email, ...data })
         });
         const out = await res.json();
-        if (String(out.success) !== "true") throw new Error(out.message);
+        if (!out.success) throw new Error(out.message);
         form.reset();
         status.textContent = "Request sent. We'll reply to " + data.Email + " within 48 hours.";
       } catch {
