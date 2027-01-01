@@ -165,3 +165,5 @@ address{font-style:normal}.offices address{margin-top:10px}
 .dots button[aria-current=true]::before{background:var(--pen)}
 .pause{min-height:44px;padding:6px 10px;background:none;border:0;font:600 1rem "Public Sans",sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media(max-width:960px){.slides{align-items:flex-start}}
+/* New Year 2027 offer on the home page */
+.offer{align-items:center}.offer img{display:block;width:100%;height:auto;border-radius:6px}

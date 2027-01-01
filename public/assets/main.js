@@ -1,8 +1,6 @@
-/* ---------- SETTINGS: edit these two lines ---------- */
-// Free key from https://web3forms.com (enter sendchacko@gmail.com there, and it is emailed to you).
-// Until a key is set, the form prepares an email for the visitor to send instead.
+/* ---------- SETTINGS: edit this line ---------- */
+// Web3Forms key. Requests go to the inbox set for it at https://app.web3forms.com
 const FORM_KEY = "a0de9816-4b01-4e3e-99c9-2596d1275523";
-const CONTACT_EMAIL = "sendchacko@gmail.com";
 /* ---------------------------------------------------- */
 {
   // Mobile menu
@@ -79,16 +77,6 @@ const CONTACT_EMAIL = "sendchacko@gmail.com";
     };
     Object.keys(rules).forEach(k => form.elements[k].addEventListener("input", () => { if (form.elements[k].getAttribute("aria-invalid") === "true") check(k); }));
 
-    // Opens the visitor's email app with the request filled in
-    const emailFallback = (intro, data) => {
-      const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => k + ": " + v).join("\n");
-      const a = document.createElement("a");
-      a.textContent = CONTACT_EMAIL;
-      a.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Free audit request from " + data.Name) + "&body=" + encodeURIComponent(body);
-      status.replaceChildren(intro + " Press Send in your email app to finish. If it didn't open, email ", a, ".");
-      a.click();
-    };
-
     form.addEventListener("submit", async e => {
       e.preventDefault();
       const bad = Object.keys(rules).filter(k => !check(k));
@@ -96,21 +84,20 @@ const CONTACT_EMAIL = "sendchacko@gmail.com";
       if (form.elements.botcheck.checked) return;
       const v = k => form.elements[k].value.trim();
       const data = { Name: v("name"), Email: v("email"), Phone: v("phone"), Website: v("website"), Service: v("service"), Budget: v("budget"), Message: v("message") };
-      if (!FORM_KEY) { emailFallback("Almost done.", data); return; }
       button.disabled = true; button.textContent = "Sending";
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ access_key: FORM_KEY, subject: "Free audit request: " + data.Name, from_name: "DoneDoc website", email: data.Email, ...data })
+          body: JSON.stringify({ access_key: FORM_KEY, subject: "Free consultation request: " + data.Name, from_name: "DoneDoc website", email: data.Email, ...data })
         });
         const out = await res.json();
         if (!out.success) throw new Error(out.message);
         form.reset();
         status.textContent = "Request sent. We'll reply to " + data.Email + " within 48 hours.";
       } catch {
-        emailFallback("The form could not be sent.", data);
+        status.textContent = "The form could not be sent. Your details are still here, so please try again in a minute.";
       }
-      button.disabled = false; button.textContent = "Get a free audit";
+      button.disabled = false; button.textContent = "Get a free consultation";
     });
   });
 }
