@@ -95,7 +95,7 @@ const FORM_KEY = "a0de9816-4b01-4e3e-99c9-2596d1275523";
         form.reset();
         status.textContent = "Request sent. We'll reply to " + data.Email + " within 48 hours.";
       } catch {
-        status.textContent = "The form could not be sent. Your details are still here, so please try again in a minute.";
+        status.textContent = "The form could not be sent. Your details are still here, so please try again in a minute or email donedoc2027@gmail.com.";
       }
       button.disabled = false; button.textContent = "Get a free consultation";
     });

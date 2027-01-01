@@ -167,3 +167,6 @@ address{font-style:normal}.offices address{margin-top:10px}
 @media(max-width:960px){.slides{align-items:flex-start}}
 /* New Year 2027 offer on the home page */
 .offer{align-items:center}.offer img{display:block;width:100%;height:auto;border-radius:6px}
+/* Countries on the home page */
+.world{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5px;background:var(--ink);border:1.5px solid var(--ink)}.world li{background:#fff;padding:24px 20px}.world .flag{display:block;margin:0 0 14px}.world h3{font-size:1.15rem;margin:0 0 6px}.world p{margin:0;font-size:1rem;line-height:1.45}
+@media(max-width:960px){.world{grid-template-columns:repeat(2,minmax(0,1fr))}.world li{padding:20px 16px}}
