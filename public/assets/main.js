@@ -1,7 +1,7 @@
 /* ---------- SETTINGS: edit these two lines ---------- */
 // Free key from https://web3forms.com (enter sendchacko@gmail.com there, and it is emailed to you).
 // Until a key is set, the form prepares an email for the visitor to send instead.
-const FORM_KEY = "";
+const FORM_KEY = "a0de9816-4b01-4e3e-99c9-2596d1275523";
 const CONTACT_EMAIL = "sendchacko@gmail.com";
 /* ---------------------------------------------------- */
 {
